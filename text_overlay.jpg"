@@ -1,0 +1,18 @@
+pip install moviepy
+from moviepy.editor import *
+
+# حمّل الصورتين (غيّر المسار إذا لازم)
+img1 = ImageClip("eye_glitch.jpg").set_duration(10)   # الصورة الأولى (الخلفية)
+img2 = ImageClip("text_overlay.jpg").set_duration(10) # الصورة الثانية (النص)
+
+# تعديل حجم وشفافية الصورة الثانية
+img2 = img2.resize(1.2).set_opacity(0.5)
+
+# تكبير تدريجي بطيء للصورة الأولى
+img1 = img1.resize(lambda t: 1 + 0.01 * t)
+
+# دمج الصورتين مع بعض
+final = CompositeVideoClip([img1, img2.set_position("center")])
+
+# تصدير الفيديو
+final.write_videofile("final_video.mp4", fps=24)
